@@ -1,6 +1,6 @@
 {
   "version": "0.3.0",
-  "updated_at": "2026-12-01T15:16:06.818564",
+  "updated_at": "2026-12-01T15:16:50.278671",
   "plugins": [
     {
       "identifier": "analytics",
@@ -497,7 +497,7 @@
       "identifier": "memory_engine",
       "name": "CogEvolution",
       "description": "Hierarchical agent memory with vector retrieval, Reflexion-based self-evolution and prompt metrics.",
-      "version": "1.8.1",
+      "version": "1.10.0",
       "author": "VeroRun",
       "author_url": "",
       "icon_url": "",
@@ -515,9 +515,9 @@
         "omni-service"
       ],
       "trial_days": 0,
-      "download_url": "https://github.com/fanjumin/verorun-store/releases/download/memory_engine-v1.8.1/memory_engine-v1.8.1.zip",
-      "package_hash": "f260e8a3eff6c4b94781fb61e63b4c5e9ab1160fb1200d5bf25a741f57e5f560",
-      "file_size": 75665,
+      "download_url": "https://github.com/fanjumin/verorun-store/releases/download/memory_engine-v1.10.0/memory_engine-v1.10.0.zip",
+      "package_hash": "0f676c9caf78622207fc0d5b9379405114ce60ba653c297c4d2201acf024f0d2",
+      "file_size": 78197,
       "category": "system",
       "tags": [
         "memory",
