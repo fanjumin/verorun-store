@@ -67,7 +67,7 @@
 | HTTP endpoints | **29** |
 | Service | `services.py` (54 KB) |
 | Migration | `migrate_legacy.py` (12.2 KB) |
-| Templates | subscribe.html (24.6 KB), subscribe_admin.html (23.6 KB) |
+| Templates | subscribe.html (24.6 KB), subscribe_admin_partial.html (25.7 KB, admin SPA section) |
 | Python deps | defusedxml |
 | Permissions | api:read/write, admin:access |
 | Capabilities | subscription.list, subscription.subscribe, subscription.cancel, subscription.renew, subscription.check_access |
