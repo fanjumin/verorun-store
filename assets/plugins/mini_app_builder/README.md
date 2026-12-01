@@ -64,7 +64,7 @@
 | Area | Value |
 |---|---|
 | Storage | PG schema `mini_app_builder`, **3 tables** + platform user tables |
-| Blueprints | `/admin/site-builder/mini-app` (`routes.py`, 42 KB) + `/api/mini-program` (`public_api.py`, 38.5 KB) |
+| Blueprints | `/admin/mini-app` (`routes.py`, 42 KB) + `/api/mini-program` (`public_api.py`, 38.5 KB) |
 | HTTP endpoints | **30+** (12 admin + 22 public) |
 | Generator | `mini_app/generators/base.py` (24 KB) |
 | Admin UI | mini_apps.html (30.7 KB) + admin_devaccounts.html (17.5 KB) |
