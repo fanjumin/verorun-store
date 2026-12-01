@@ -5,7 +5,7 @@
 > editor, design candidates, style presets, and version history.
 
 - **Identifier:** `site_builder`
-- **Version:** 2.12.0
+- **Version:** 2.19.0
 - **Category:** content
 - **Menu group:** System → AI Site Builder
 - **Min app version:** 0.10.0
@@ -62,6 +62,18 @@
 ### 11. Page management
 - `GET/POST /pages`, `PUT /pages/<id>`.
 - `GET /page-summary/<page>`.
+
+### 12. Theme library (WP theme packs, v2.18+)
+- Upload a WordPress theme zip (≤30MB) and statically parse it into a
+  **declarative theme pack**: 9 visual token sections + part variants +
+  whitelisted assets + fidelity score (capped at 75).
+- PHP is never executed; packs carry no templates; assets live under
+  `data/themes/` (never committed to Git).
+- `GET /themes`, `GET /themes/<id>`, `POST /themes/import`,
+  `POST /themes/<id>/activate`, `POST /themes/rollback`,
+  `DELETE /themes/<id>`, `GET /themes/<id>/files`,
+  `POST /themes/<id>/restore/<label>`.
+- Workbench entry: Site Settings → Theme Library.
 
 ---
 
