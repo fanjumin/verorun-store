@@ -1,6 +1,6 @@
 # Omni Service
 
-Omnichannel customer-service inbox for VeroRun. Inbound messages from every
+Omnichannel customer-service inbox for Platform. Inbound messages from every
 supported channel are normalized into **one local conversation model**, answered
 first by the AI (through the existing chatbot engine), and handed off to a human
 agent from a single console window that always shows **which channel a message
