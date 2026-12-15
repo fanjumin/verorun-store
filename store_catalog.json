@@ -1,6 +1,6 @@
 {
   "version": "0.3.0",
-  "updated_at": "2026-12-15T17:23:49.299987",
+  "updated_at": "2026-12-15T17:24:07.410390",
   "plugins": [
     {
       "identifier": "analytics",
@@ -383,7 +383,7 @@
       "identifier": "health_check",
       "name": "Health Check",
       "description": "System Health Check — Automated health monitoring + alerting + trend analysis",
-      "version": "1.15.0",
+      "version": "1.16.3",
       "author": "VeroRun",
       "author_url": "",
       "icon_url": "",
@@ -399,9 +399,9 @@
         "minipro"
       ],
       "trial_days": 0,
-      "download_url": "https://github.com/fanjumin/verorun-store/releases/download/health_check-v1.15.0/health_check-v1.15.0.zip",
-      "package_hash": "880fd0ca11eab9ffb359a8e6f9117fd211a7e95b3f36648ee8c1d5df420d8fae",
-      "file_size": 116478,
+      "download_url": "https://github.com/fanjumin/verorun-store/releases/download/health_check-v1.16.3/health_check-v1.16.3.zip",
+      "package_hash": "3ad6c37a5bf85c86d9def721b650d9c91e3ebbd36fce5ebb2f501590676b8efa",
+      "file_size": 128645,
       "category": "system",
       "tags": [
         "health",
