@@ -1,6 +1,6 @@
 {
   "version": "0.3.0",
-  "updated_at": "2026-12-15T18:17:53.153828",
+  "updated_at": "2026-12-15T18:18:08.130029",
   "plugins": [
     {
       "identifier": "analytics",
@@ -613,7 +613,7 @@
       "identifier": "order_notify",
       "name": "Order Notifications",
       "description": "订单通知 — 下单/支付成功/发货/退款时自动发送站内信和邮件通知",
-      "version": "1.5.5",
+      "version": "1.6.6",
       "author": "VeroRun",
       "author_url": "",
       "icon_url": "",
@@ -629,9 +629,9 @@
         "minipro"
       ],
       "trial_days": 0,
-      "download_url": "https://github.com/fanjumin/verorun-store/releases/download/order_notify-v1.5.5/order_notify-v1.5.5.zip",
-      "package_hash": "7b3423c0396ff75012953ecbfee0e83780250c87c41b30b04ef42f83fc19dc82",
-      "file_size": 12382,
+      "download_url": "https://github.com/fanjumin/verorun-store/releases/download/order_notify-v1.6.6/order_notify-v1.6.6.zip",
+      "package_hash": "379da9eeb1996c619c53ab71b91aa8eee6b39d1b42b08ea0a003cb1d35535438",
+      "file_size": 12721,
       "category": "shop",
       "tags": [
         "notification",
