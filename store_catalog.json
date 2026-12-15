@@ -1,6 +1,6 @@
 {
   "version": "0.3.0",
-  "updated_at": "2026-12-15T17:23:14.342156",
+  "updated_at": "2026-12-15T17:23:37.021181",
   "plugins": [
     {
       "identifier": "analytics",
@@ -1613,7 +1613,7 @@
       "identifier": "chaos_engine",
       "name": "Chaos Engine",
       "description": "Descriptive chaos/nonlinear-dynamics risk primitives (phase-space reconstruction in P0; Lyapunov/Hurst/fractal/entropy in P1). Fail-closed, evidence-linked, replayable. No trading signals, no investment advice.",
-      "version": "1.2.4",
+      "version": "1.3.5",
       "author": "VeroRun",
       "author_url": "",
       "icon_url": "",
@@ -1628,9 +1628,9 @@
         "enterprise"
       ],
       "trial_days": 0,
-      "download_url": "https://github.com/fanjumin/verorun-store/releases/download/chaos_engine-v1.2.4/chaos_engine-v1.2.4.zip",
-      "package_hash": "59d5882dca20d0b252bf957a36d6b2191272e8d4945219b1072a9159a2e374dd",
-      "file_size": 154171,
+      "download_url": "https://github.com/fanjumin/verorun-store/releases/download/chaos_engine-v1.3.5/chaos_engine-v1.3.5.zip",
+      "package_hash": "dc156ad9907ff2ab3e7cf8faf7140b999464213130b9d0a61ff3495d2bc80d8c",
+      "file_size": 154648,
       "category": "",
       "tags": [],
       "min_app_version": "0.63.0",
