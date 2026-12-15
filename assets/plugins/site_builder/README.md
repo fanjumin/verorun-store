@@ -5,13 +5,15 @@
 > editor, design candidates, style presets, and version history.
 
 - **Identifier:** `site_builder`
-- **Version:** 2.19.0
+- **Version:** 2.21.0
 - **Category:** content
 - **Menu group:** System → AI Site Builder
 - **Min app version:** 0.10.0
-- **Compatible editions:** enterprise, standard, pro, minipro
+- **Compatible editions:** enterprise, standard, minipro
 - **Agent role:** `builder`
 - **Python deps:** none
+- **PG schema:** `site_builder` (dedicated schema in the main app DB)
+- **Boundary:** [`SITE_BUILDER_BOUNDARY.md`](docs/SITE_BUILDER_BOUNDARY.md) — layout / theme / render only
 
 ---
 
@@ -27,10 +29,10 @@
 - `POST /execute` — run task.
 - `GET /tasks`, `GET /tasks/<id>`.
 
-### 3. Engine (`engine.py`, 42.4 KB)
+### 3. Engine (`engine.py`, ~55 KB)
 - LLM-driven page generation.
 
-### 4. Block system (`block_schemas.py`, 29.5 KB)
+### 4. Block system (`block_schemas.py`, ~31 KB)
 - `GET /api/block-params`.
 - `POST /api/draft/update-block`, `update-block-order`, `delete-block`,
   `add-block`, `update-tokens`, `upload-image`.
@@ -44,8 +46,9 @@
 - `GET /style-presets`, `GET /style-presets/<id>`,
   `POST /style-presets/<id>/apply`.
 
-### 7. Site analyzer (`site_analyzer/profiler.py`, 27.4 KB)
-- `site_analyzer.analyze` capability.
+### 7. Site analyzer (`site_analyzer/`, 24 modules)
+- Crawl / paste / URL inputs; `mode=url` depth 1/2/3 → 1/6/14 pages.
+- `site_analyzer.analyze` capability; results write to draft only.
 
 ### 8. Preview / publish
 - `POST /preview`, `GET /preview-static/<filename>`,
@@ -74,6 +77,21 @@
   `DELETE /themes/<id>`, `GET /themes/<id>/files`,
   `POST /themes/<id>/restore/<label>`.
 - Workbench entry: Site Settings → Theme Library.
+- Since v2.19: pluggable theme adapters (Avada first), static WP `.php` → Jinja
+  compilation, theme motion extraction, full-package visual takeover, and
+  per-page template overrides — all gated, builtin rendering by default.
+
+### 13. MCP toolset (v2.20+)
+- `tools/mcp_server.py`, stdio JSON-RPC: **20 tools**, 11 read / 9 write.
+- `sb_capabilities` is the machine-readable cold-start manifest;
+  `SB_MCP_READONLY=1` hides and rejects all write tools.
+- HTTP admin UI and MCP write the same draft via shared kernel ops.
+
+### 14. Boundary governance
+- Only four render data sources: page itself, design tokens, read-only CMS,
+  embedded finished fragments. Cross-plugin = link / embed / read-only only.
+- Enforced by `tests/test_boundary.py`, `boundary_rules.json`, `plugin.json`
+  boundary declaration, and publish pre-check. See the boundary spec above.
 
 ---
 
@@ -81,25 +99,35 @@
 
 | Area | Value |
 |---|---|
-| Storage | PG schema `site_builder`, **2 main tables** |
-| Blueprint | `/admin/site-builder` (`routes.py`, 72.2 KB) |
-| HTTP endpoints | **35+** |
-| Engine | `engine.py` (42.4 KB) |
-| Block schemas | `block_schemas.py` (29.5 KB) |
-| Analyzer | `site_analyzer/profiler.py` (27.4 KB) |
-| Admin UI | `admin_site_builder.html` (155 KB) + `ai_site_preview.html` (31 KB) |
+| Storage | PG schema `site_builder`, **11 tables** (4 core + 7 migration-created) |
+| Blueprints | **7** — `/admin/site-builder`, `/themes`, `/admin/site-settings`, `/admin/site-analyzer`, public, `/site`, chat |
+| HTTP endpoints | **105 URL rules** (live inventory: `/api/capability-overview`) |
+| MCP tools | **20** (stdio; `SB_MCP_READONLY=1` for read-only) |
+| Engine | `engine.py` (~55 KB) |
+| Block schemas | `block_schemas.py` (~31 KB) |
+| Analyzer | `site_analyzer/` — 24 modules; `profiler.py` ~27 KB |
+| Admin UI | `admin_site_builder.html` (~140 KB) + `ai_site_preview.html` (~32 KB) |
 | Python deps | none |
 | Permissions | admin:access, database:write, network:request, file:write |
 | Capabilities | site_builder.build, site_builder.publish, site_settings.tokens, site_analyzer.analyze |
 | Hooks provided | site_builder.build, site_builder.publish, site_settings.tokens, site_analyzer.analyze |
 | Dashboard | total_tasks / completed_tasks / total_prompts / total_analyses |
 
-### 2 main tables
+### 11 tables
 
 | Table | Purpose |
 |---|---|
 | `site_builder_prompts` | Prompt templates |
 | `site_builder_tasks` | Site tasks |
+| `design_tokens` | Unified design tokens (published + draft) |
+| `site_versions` | Site snapshots / rollback |
+| `schema_migrations` | Applied migration ledger |
+| `sb_pages` | Page tree, paths, navigation, blocks |
+| `sb_contact_leads` | Contact-form leads |
+| `sb_style_analyses` | Website analysis records |
+| `sb_style_templates` | Named analysis style templates |
+| `sb_themes` | Declarative theme packs |
+| `sb_theme_versions` | Theme-pack snapshots |
 
 ### Config (3 items)
 
