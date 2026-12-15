@@ -2,7 +2,7 @@
 
 **Descriptive chaos / nonlinear-dynamics risk primitives — fail-closed · evidence-linked · replayable. No trading signals, no investment advice.**
 
-Chaos Engine is a standalone VeroRun plugin that runs **phase-space reconstruction** and a family of **descriptive** nonlinear-dynamics measures on equally spaced time series: the Lyapunov exponent, Hurst exponent, correlation dimension, entropy, nonlinearity tests, a dynamics regime label, and a predictable-horizon upper bound. Every number only describes the dynamics *of the supplied window under historical conditions* — it is **not a forecast, not causation, not a rise/fall probability, and not a trading signal**; alerts always remain with butterfly_engine.
+Chaos Engine is a standalone Platform plugin that runs **phase-space reconstruction** and a family of **descriptive** nonlinear-dynamics measures on equally spaced time series: the Lyapunov exponent, Hurst exponent, correlation dimension, entropy, nonlinearity tests, a dynamics regime label, and a predictable-horizon upper bound. Every number only describes the dynamics *of the supplied window under historical conditions* — it is **not a forecast, not causation, not a rise/fall probability, and not a trading signal**; alerts always remain with butterfly_engine.
 
 A **cross-domain pilot** (edition visibility: finance / research / enterprise) applies the same primitives to non-finance equal-spaced series — opinion, intelligence and competitive series — through the new domain profiles and the `sentiment-dynamics` Skill. Cross-domain runs must pass `input_kind="state"` explicitly (the engine default `price` would trigger a return conversion).
 
@@ -45,7 +45,7 @@ Transport: stdio JSON-RPC 2.0 MCP server (`timeout 30s`); sole runtime dependenc
 
 ### Requirements & install
 
-- VeroRun app ≥ 0.63.0; Python ≥ 3.11; `numpy` (pure numpy, no scipy).
+- Platform app ≥ 0.63.0; Python ≥ 3.11; `numpy` (pure numpy, no scipy).
 - Edition visibility: `compatible_editions: ["finance", "research", "enterprise"]` (finance-only before 1.2.0).
 - Install via the kernel plugin manager; PF-10 migrations run automatically and create **4 tables** under the PostgreSQL `chaos_engine` schema (a memory store is available for tests/standalone use without PG).
 - Enablement prerequisite (release registration): the plugin must first be claimed in an agent-role catalog, included in an edition manifest, and refreshed in the integrity manifest before it is reachable in that edition; see "Governance & release status".
