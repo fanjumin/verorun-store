@@ -1,6 +1,6 @@
 # Two-Factor Authentication (`two_factor_auth`)
 
-> TOTP-based 2FA for VeroRun. Compatible with Google / Microsoft
+> TOTP-based 2FA for Platform. Compatible with Google / Microsoft
 > Authenticator. Recovery codes + audit + failure lockout.
 
 - **Identifier:** `two_factor_auth`
@@ -38,7 +38,7 @@
 
 ### 6. TOTP tolerance
 - `totp_valid_window=1` (±30s tick).
-- `issuer_name=VeroRun`.
+- `issuer_name=Platform`.
 
 ---
 
@@ -60,7 +60,7 @@
 | `max_failed_attempts` | 5 | Lockout threshold |
 | `lockout_seconds` | 900 | Lockout seconds |
 | `recovery_code_count` | 10 | Number of recovery codes |
-| `issuer_name` | VeroRun | Authenticator display name |
+| `issuer_name` | Platform | Authenticator display name |
 | `totp_valid_window` | 1 | TOTP tolerance window |
 
 ---
